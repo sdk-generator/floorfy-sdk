@@ -16,7 +16,7 @@ final class Area extends \FloorfySDK\Client
         ],
         'responseType' => '\\FloorfySDK\\Responses\\Floorplan\\Get\\Room\\Area\\Post',
         'requestBody' => [
-            'type' => '\\FloorfySDK\\Requests\\Floorplan\\Get\\Room\\Area\\Post',
+            'type' => '\\FloorfySDK\\DTOs\\Floorplan\\Get\\Room\\Area\\Post',
             'nullable' => false,
             'required' => true,
             'rules' => [],
@@ -26,10 +26,10 @@ final class Area extends \FloorfySDK\Client
     /**
      * Get room areas
      */
-    public function post(\FloorfySDK\Requests\Floorplan\Get\Room\Area\Post $payload): \FloorfySDK\Responses\Floorplan\Get\Room\Area\Post
+    public function post(\FloorfySDK\DTOs\Floorplan\Get\Room\Area\Post $body): \FloorfySDK\Responses\Floorplan\Get\Room\Area\Post
     {
         /** @var \FloorfySDK\Responses\Floorplan\Get\Room\Area\Post $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 }

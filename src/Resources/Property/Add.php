@@ -16,7 +16,7 @@ final class Add extends \FloorfySDK\Client
         ],
         'responseType' => '\\FloorfySDK\\Responses\\Property\\Add\\Post',
         'requestBody' => [
-            'type' => '\\FloorfySDK\\Requests\\Property\\Add\\Post',
+            'type' => '\\FloorfySDK\\DTOs\\Property\\Add\\Post',
             'nullable' => false,
             'required' => true,
             'rules' => [],
@@ -26,10 +26,10 @@ final class Add extends \FloorfySDK\Client
     /**
      * Create property
      */
-    public function post(\FloorfySDK\Requests\Property\Add\Post $payload): \FloorfySDK\Responses\Property\Add\Post
+    public function post(\FloorfySDK\DTOs\Property\Add\Post $body): \FloorfySDK\Responses\Property\Add\Post
     {
         /** @var \FloorfySDK\Responses\Property\Add\Post $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 }

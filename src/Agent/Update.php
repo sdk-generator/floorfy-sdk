@@ -10,8 +10,8 @@ final class Update extends \FloorfySDK\FloorfyAPISDK
     /**
      * Update user
      */
-    public static function post(\FloorfySDK\Requests\Agent\Update\Post $payload): \FloorfySDK\Responses\Agent\Update\Post
+    public static function post(\FloorfySDK\DTOs\Agent\Update\Post $body): \FloorfySDK\Responses\Agent\Update\Post
     {
-        return self::client()->resource(\FloorfySDK\Resources\Agent\Update::class)->post($payload);
+        return self::client()->resource(\FloorfySDK\Resources\Agent\Update::class)->post($body);
     }
 }

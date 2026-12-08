@@ -16,7 +16,7 @@ final class Update extends \FloorfySDK\Client
         ],
         'responseType' => '\\FloorfySDK\\Responses\\Property\\Update\\Post',
         'requestBody' => [
-            'type' => '\\FloorfySDK\\Requests\\Property\\Update\\Post',
+            'type' => '\\FloorfySDK\\DTOs\\Property\\Update\\Post',
             'nullable' => false,
             'required' => true,
             'rules' => [],
@@ -26,10 +26,10 @@ final class Update extends \FloorfySDK\Client
     /**
      * Update property
      */
-    public function post(\FloorfySDK\Requests\Property\Update\Post $payload): \FloorfySDK\Responses\Property\Update\Post
+    public function post(\FloorfySDK\DTOs\Property\Update\Post $body): \FloorfySDK\Responses\Property\Update\Post
     {
         /** @var \FloorfySDK\Responses\Property\Update\Post $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 }

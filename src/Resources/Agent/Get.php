@@ -16,7 +16,7 @@ final class Get extends \FloorfySDK\Client
         ],
         'responseType' => '\\FloorfySDK\\Responses\\Agent\\Get\\Post',
         'requestBody' => [
-            'type' => '\\FloorfySDK\\Requests\\Agent\\Get\\Post',
+            'type' => '\\FloorfySDK\\DTOs\\Agent\\Get\\Post',
             'nullable' => false,
             'required' => true,
             'rules' => [],
@@ -26,10 +26,10 @@ final class Get extends \FloorfySDK\Client
     /**
      * Get user by email
      */
-    public function post(\FloorfySDK\Requests\Agent\Get\Post $payload): \FloorfySDK\Responses\Agent\Get\Post
+    public function post(\FloorfySDK\DTOs\Agent\Get\Post $body): \FloorfySDK\Responses\Agent\Get\Post
     {
         /** @var \FloorfySDK\Responses\Agent\Get\Post $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 }

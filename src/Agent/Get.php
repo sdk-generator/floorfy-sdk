@@ -10,8 +10,8 @@ final class Get extends \FloorfySDK\FloorfyAPISDK
     /**
      * Get user by email
      */
-    public static function post(\FloorfySDK\Requests\Agent\Get\Post $payload): \FloorfySDK\Responses\Agent\Get\Post
+    public static function post(\FloorfySDK\DTOs\Agent\Get\Post $body): \FloorfySDK\Responses\Agent\Get\Post
     {
-        return self::client()->resource(\FloorfySDK\Resources\Agent\Get::class)->post($payload);
+        return self::client()->resource(\FloorfySDK\Resources\Agent\Get::class)->post($body);
     }
 }

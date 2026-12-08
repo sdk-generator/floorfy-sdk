@@ -10,8 +10,8 @@ final class Delete extends \FloorfySDK\FloorfyAPISDK
     /**
      * Delete folder
      */
-    public static function post(\FloorfySDK\Requests\Folder\Delete\Post $payload): \FloorfySDK\Responses\Folder\Delete\Post
+    public static function post(\FloorfySDK\DTOs\Folder\Delete\Post $body): \FloorfySDK\Responses\Folder\Delete\Post
     {
-        return self::client()->resource(\FloorfySDK\Resources\Folder\Delete::class)->post($payload);
+        return self::client()->resource(\FloorfySDK\Resources\Folder\Delete::class)->post($body);
     }
 }

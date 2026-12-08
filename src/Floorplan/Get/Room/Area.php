@@ -10,8 +10,8 @@ final class Area extends \FloorfySDK\FloorfyAPISDK
     /**
      * Get room areas
      */
-    public static function post(\FloorfySDK\Requests\Floorplan\Get\Room\Area\Post $payload): \FloorfySDK\Responses\Floorplan\Get\Room\Area\Post
+    public static function post(\FloorfySDK\DTOs\Floorplan\Get\Room\Area\Post $body): \FloorfySDK\Responses\Floorplan\Get\Room\Area\Post
     {
-        return self::client()->resource(\FloorfySDK\Resources\Floorplan\Get\Room\Area::class)->post($payload);
+        return self::client()->resource(\FloorfySDK\Resources\Floorplan\Get\Room\Area::class)->post($body);
     }
 }

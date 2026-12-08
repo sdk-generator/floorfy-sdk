@@ -23,7 +23,7 @@ final class Consumption extends \FloorfySDK\Client
     public function get(): \FloorfySDK\Responses\Subscription\Consumption\Get
     {
         /** @var \FloorfySDK\Responses\Subscription\Consumption\Get $result */
-        $result = $this->executeOperation(self::operation(self::GET));
+        $result = $this->executeInputs(self::operation(self::GET));
         return $result;
     }
 }

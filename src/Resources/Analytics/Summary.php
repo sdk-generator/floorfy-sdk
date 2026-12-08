@@ -16,7 +16,7 @@ final class Summary extends \FloorfySDK\Client
         ],
         'responseType' => '\\FloorfySDK\\Responses\\Analytics\\Summary\\Post',
         'requestBody' => [
-            'type' => '\\FloorfySDK\\Requests\\Analytics\\Summary\\Post',
+            'type' => '\\FloorfySDK\\DTOs\\Analytics\\Summary\\Post',
             'nullable' => false,
             'required' => true,
             'rules' => [],
@@ -26,10 +26,10 @@ final class Summary extends \FloorfySDK\Client
     /**
      * Analytics: get summary
      */
-    public function post(\FloorfySDK\Requests\Analytics\Summary\Post $payload): \FloorfySDK\Responses\Analytics\Summary\Post
+    public function post(\FloorfySDK\DTOs\Analytics\Summary\Post $body): \FloorfySDK\Responses\Analytics\Summary\Post
     {
         /** @var \FloorfySDK\Responses\Analytics\Summary\Post $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 }

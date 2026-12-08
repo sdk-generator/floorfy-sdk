@@ -16,7 +16,7 @@ final class Exists extends \FloorfySDK\Client
         ],
         'responseType' => '\\FloorfySDK\\Responses\\Property\\Exists\\Post',
         'requestBody' => [
-            'type' => '\\FloorfySDK\\Requests\\Property\\Exists\\Post',
+            'type' => '\\FloorfySDK\\DTOs\\Property\\Exists\\Post',
             'nullable' => false,
             'required' => true,
             'rules' => [],
@@ -26,10 +26,10 @@ final class Exists extends \FloorfySDK\Client
     /**
      * Get tour status
      */
-    public function post(\FloorfySDK\Requests\Property\Exists\Post $payload): \FloorfySDK\Responses\Property\Exists\Post
+    public function post(\FloorfySDK\DTOs\Property\Exists\Post $body): \FloorfySDK\Responses\Property\Exists\Post
     {
         /** @var \FloorfySDK\Responses\Property\Exists\Post $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 }

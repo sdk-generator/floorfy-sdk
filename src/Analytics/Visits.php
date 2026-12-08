@@ -10,8 +10,8 @@ final class Visits extends \FloorfySDK\FloorfyAPISDK
     /**
      * Analytics: get visits list
      */
-    public static function post(\FloorfySDK\Requests\Analytics\Visits\Post $payload): \FloorfySDK\Responses\Analytics\Visits\Post
+    public static function post(\FloorfySDK\DTOs\Analytics\Visits\Post $body): \FloorfySDK\Responses\Analytics\Visits\Post
     {
-        return self::client()->resource(\FloorfySDK\Resources\Analytics\Visits::class)->post($payload);
+        return self::client()->resource(\FloorfySDK\Resources\Analytics\Visits::class)->post($body);
     }
 }

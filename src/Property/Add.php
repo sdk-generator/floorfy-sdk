@@ -10,8 +10,8 @@ final class Add extends \FloorfySDK\FloorfyAPISDK
     /**
      * Create property
      */
-    public static function post(\FloorfySDK\Requests\Property\Add\Post $payload): \FloorfySDK\Responses\Property\Add\Post
+    public static function post(\FloorfySDK\DTOs\Property\Add\Post $body): \FloorfySDK\Responses\Property\Add\Post
     {
-        return self::client()->resource(\FloorfySDK\Resources\Property\Add::class)->post($payload);
+        return self::client()->resource(\FloorfySDK\Resources\Property\Add::class)->post($body);
     }
 }

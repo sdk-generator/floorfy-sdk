@@ -10,11 +10,8 @@ final class Ready extends \FloorfySDK\FloorfyAPISDK
     /**
      * Get tours
      */
-    public static function post(?\FloorfySDK\Requests\Published\Ready\Post $payload = null): \FloorfySDK\Responses\Published\Ready\Post
+    public static function post(\FloorfySDK\DTOs\Published\Ready\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \FloorfySDK\Responses\Published\Ready\Post
     {
-        if (func_num_args() <= 0) {
-            return self::client()->resource(\FloorfySDK\Resources\Published\Ready::class)->post();
-        }
-        return self::client()->resource(\FloorfySDK\Resources\Published\Ready::class)->post($payload);
+        return self::client()->resource(\FloorfySDK\Resources\Published\Ready::class)->post($body);
     }
 }

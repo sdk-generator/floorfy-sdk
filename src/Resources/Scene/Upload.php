@@ -16,7 +16,7 @@ final class Upload extends \FloorfySDK\Client
         ],
         'responseType' => '\\FloorfySDK\\Responses\\Scene\\Upload\\Post',
         'requestBody' => [
-            'type' => '\\FloorfySDK\\Requests\\Scene\\Upload\\Post',
+            'type' => '\\FloorfySDK\\DTOs\\Scene\\Upload\\Post',
             'nullable' => false,
             'required' => true,
             'rules' => [],
@@ -26,10 +26,10 @@ final class Upload extends \FloorfySDK\Client
     /**
      * Upload panorama
      */
-    public function post(\FloorfySDK\Requests\Scene\Upload\Post $payload): \FloorfySDK\Responses\Scene\Upload\Post
+    public function post(\FloorfySDK\DTOs\Scene\Upload\Post $body): \FloorfySDK\Responses\Scene\Upload\Post
     {
         /** @var \FloorfySDK\Responses\Scene\Upload\Post $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 }

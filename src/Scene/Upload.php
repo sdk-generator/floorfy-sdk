@@ -10,8 +10,8 @@ final class Upload extends \FloorfySDK\FloorfyAPISDK
     /**
      * Upload panorama
      */
-    public static function post(\FloorfySDK\Requests\Scene\Upload\Post $payload): \FloorfySDK\Responses\Scene\Upload\Post
+    public static function post(\FloorfySDK\DTOs\Scene\Upload\Post $body): \FloorfySDK\Responses\Scene\Upload\Post
     {
-        return self::client()->resource(\FloorfySDK\Resources\Scene\Upload::class)->post($payload);
+        return self::client()->resource(\FloorfySDK\Resources\Scene\Upload::class)->post($body);
     }
 }

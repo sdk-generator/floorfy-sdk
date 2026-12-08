@@ -16,7 +16,7 @@ final class Locations extends \FloorfySDK\Client
         ],
         'responseType' => '\\FloorfySDK\\Responses\\Analytics\\Locations\\Post',
         'requestBody' => [
-            'type' => '\\FloorfySDK\\Requests\\Analytics\\Locations\\Post',
+            'type' => '\\FloorfySDK\\DTOs\\Analytics\\Locations\\Post',
             'nullable' => false,
             'required' => true,
             'rules' => [],
@@ -26,10 +26,10 @@ final class Locations extends \FloorfySDK\Client
     /**
      * Analytics: get locations
      */
-    public function post(\FloorfySDK\Requests\Analytics\Locations\Post $payload): \FloorfySDK\Responses\Analytics\Locations\Post
+    public function post(\FloorfySDK\DTOs\Analytics\Locations\Post $body): \FloorfySDK\Responses\Analytics\Locations\Post
     {
         /** @var \FloorfySDK\Responses\Analytics\Locations\Post $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 }
