@@ -16,7 +16,7 @@ final class Update extends \FloorfySDK\Client
         ],
         'responseType' => '\\FloorfySDK\\Responses\\Agent\\Update\\Post',
         'requestBody' => [
-            'type' => '\\FloorfySDK\\Requests\\Agent\\Update\\Post',
+            'type' => '\\FloorfySDK\\DTOs\\Agent\\Update\\Post',
             'nullable' => false,
             'required' => true,
             'rules' => [],
@@ -26,10 +26,10 @@ final class Update extends \FloorfySDK\Client
     /**
      * Update user
      */
-    public function post(\FloorfySDK\Requests\Agent\Update\Post $payload): \FloorfySDK\Responses\Agent\Update\Post
+    public function post(\FloorfySDK\DTOs\Agent\Update\Post $body): \FloorfySDK\Responses\Agent\Update\Post
     {
         /** @var \FloorfySDK\Responses\Agent\Update\Post $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 }

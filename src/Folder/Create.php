@@ -10,8 +10,8 @@ final class Create extends \FloorfySDK\FloorfyAPISDK
     /**
      * Create folder
      */
-    public static function post(\FloorfySDK\Requests\Folder\Create\Post $payload): \FloorfySDK\Responses\Folder\Create\Post
+    public static function post(\FloorfySDK\DTOs\Folder\Create\Post $body): \FloorfySDK\Responses\Folder\Create\Post
     {
-        return self::client()->resource(\FloorfySDK\Resources\Folder\Create::class)->post($payload);
+        return self::client()->resource(\FloorfySDK\Resources\Folder\Create::class)->post($body);
     }
 }

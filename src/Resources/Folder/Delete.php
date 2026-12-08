@@ -16,7 +16,7 @@ final class Delete extends \FloorfySDK\Client
         ],
         'responseType' => '\\FloorfySDK\\Responses\\Folder\\Delete\\Post',
         'requestBody' => [
-            'type' => '\\FloorfySDK\\Requests\\Folder\\Delete\\Post',
+            'type' => '\\FloorfySDK\\DTOs\\Folder\\Delete\\Post',
             'nullable' => false,
             'required' => true,
             'rules' => [],
@@ -26,10 +26,10 @@ final class Delete extends \FloorfySDK\Client
     /**
      * Delete folder
      */
-    public function post(\FloorfySDK\Requests\Folder\Delete\Post $payload): \FloorfySDK\Responses\Folder\Delete\Post
+    public function post(\FloorfySDK\DTOs\Folder\Delete\Post $body): \FloorfySDK\Responses\Folder\Delete\Post
     {
         /** @var \FloorfySDK\Responses\Folder\Delete\Post $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 }

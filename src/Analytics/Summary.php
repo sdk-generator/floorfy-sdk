@@ -10,8 +10,8 @@ final class Summary extends \FloorfySDK\FloorfyAPISDK
     /**
      * Analytics: get summary
      */
-    public static function post(\FloorfySDK\Requests\Analytics\Summary\Post $payload): \FloorfySDK\Responses\Analytics\Summary\Post
+    public static function post(\FloorfySDK\DTOs\Analytics\Summary\Post $body): \FloorfySDK\Responses\Analytics\Summary\Post
     {
-        return self::client()->resource(\FloorfySDK\Resources\Analytics\Summary::class)->post($payload);
+        return self::client()->resource(\FloorfySDK\Resources\Analytics\Summary::class)->post($body);
     }
 }

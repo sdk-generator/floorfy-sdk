@@ -10,8 +10,8 @@ final class Add extends \FloorfySDK\FloorfyAPISDK
     /**
      * Create user
      */
-    public static function post(\FloorfySDK\Requests\Agent\Add\Post $payload): \FloorfySDK\Responses\Agent\Add\Post
+    public static function post(\FloorfySDK\DTOs\Agent\Add\Post $body): \FloorfySDK\Responses\Agent\Add\Post
     {
-        return self::client()->resource(\FloorfySDK\Resources\Agent\Add::class)->post($payload);
+        return self::client()->resource(\FloorfySDK\Resources\Agent\Add::class)->post($body);
     }
 }

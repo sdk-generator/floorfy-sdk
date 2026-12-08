@@ -16,7 +16,7 @@ final class Create extends \FloorfySDK\Client
         ],
         'responseType' => '\\FloorfySDK\\Responses\\Folder\\Create\\Post',
         'requestBody' => [
-            'type' => '\\FloorfySDK\\Requests\\Folder\\Create\\Post',
+            'type' => '\\FloorfySDK\\DTOs\\Folder\\Create\\Post',
             'nullable' => false,
             'required' => true,
             'rules' => [],
@@ -26,10 +26,10 @@ final class Create extends \FloorfySDK\Client
     /**
      * Create folder
      */
-    public function post(\FloorfySDK\Requests\Folder\Create\Post $payload): \FloorfySDK\Responses\Folder\Create\Post
+    public function post(\FloorfySDK\DTOs\Folder\Create\Post $body): \FloorfySDK\Responses\Folder\Create\Post
     {
         /** @var \FloorfySDK\Responses\Folder\Create\Post $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 }

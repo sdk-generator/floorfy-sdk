@@ -10,8 +10,8 @@ final class Request extends \FloorfySDK\FloorfyAPISDK
     /**
      * Process tour (order services)
      */
-    public static function post(\FloorfySDK\Requests\Services\Request\Post $payload): \FloorfySDK\Responses\Services\Request\Post
+    public static function post(\FloorfySDK\DTOs\Services\Request\Post $body): \FloorfySDK\Responses\Services\Request\Post
     {
-        return self::client()->resource(\FloorfySDK\Resources\Services\Request::class)->post($payload);
+        return self::client()->resource(\FloorfySDK\Resources\Services\Request::class)->post($body);
     }
 }

@@ -10,8 +10,8 @@ final class Contacts extends \FloorfySDK\FloorfyAPISDK
     /**
      * Check openhouse contacts
      */
-    public static function post(\FloorfySDK\Requests\Oh\Contacts\Post $payload): \FloorfySDK\Responses\Oh\Contacts\Post
+    public static function post(\FloorfySDK\DTOs\Oh\Contacts\Post $body): \FloorfySDK\Responses\Oh\Contacts\Post
     {
-        return self::client()->resource(\FloorfySDK\Resources\Oh\Contacts::class)->post($payload);
+        return self::client()->resource(\FloorfySDK\Resources\Oh\Contacts::class)->post($body);
     }
 }

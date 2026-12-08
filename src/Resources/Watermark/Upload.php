@@ -16,7 +16,7 @@ final class Upload extends \FloorfySDK\Client
         ],
         'responseType' => '\\FloorfySDK\\Responses\\Watermark\\Upload\\Post',
         'requestBody' => [
-            'type' => '\\FloorfySDK\\Requests\\Watermark\\Upload\\Post',
+            'type' => '\\FloorfySDK\\DTOs\\Watermark\\Upload\\Post',
             'nullable' => false,
             'required' => true,
             'rules' => [],
@@ -26,10 +26,10 @@ final class Upload extends \FloorfySDK\Client
     /**
      * Watermarks: upload
      */
-    public function post(\FloorfySDK\Requests\Watermark\Upload\Post $payload): \FloorfySDK\Responses\Watermark\Upload\Post
+    public function post(\FloorfySDK\DTOs\Watermark\Upload\Post $body): \FloorfySDK\Responses\Watermark\Upload\Post
     {
         /** @var \FloorfySDK\Responses\Watermark\Upload\Post $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 }

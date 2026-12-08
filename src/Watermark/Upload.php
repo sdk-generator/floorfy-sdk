@@ -10,8 +10,8 @@ final class Upload extends \FloorfySDK\FloorfyAPISDK
     /**
      * Watermarks: upload
      */
-    public static function post(\FloorfySDK\Requests\Watermark\Upload\Post $payload): \FloorfySDK\Responses\Watermark\Upload\Post
+    public static function post(\FloorfySDK\DTOs\Watermark\Upload\Post $body): \FloorfySDK\Responses\Watermark\Upload\Post
     {
-        return self::client()->resource(\FloorfySDK\Resources\Watermark\Upload::class)->post($payload);
+        return self::client()->resource(\FloorfySDK\Resources\Watermark\Upload::class)->post($body);
     }
 }

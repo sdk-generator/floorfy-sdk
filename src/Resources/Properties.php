@@ -16,7 +16,7 @@ final class Properties extends \FloorfySDK\Client
         ],
         'responseType' => '\\FloorfySDK\\Responses\\Properties\\Post',
         'requestBody' => [
-            'type' => '\\FloorfySDK\\Requests\\Properties\\Post',
+            'type' => '\\FloorfySDK\\DTOs\\Properties\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -26,10 +26,10 @@ final class Properties extends \FloorfySDK\Client
     /**
      * Get properties
      */
-    public function post(?\FloorfySDK\Requests\Properties\Post $payload = null): \FloorfySDK\Responses\Properties\Post
+    public function post(\FloorfySDK\DTOs\Properties\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \FloorfySDK\Responses\Properties\Post
     {
         /** @var \FloorfySDK\Responses\Properties\Post $result */
-        $result = func_num_args() > 0 ? $this->executeBody(self::operation(self::POST), $payload) : $this->executeArguments(self::operation(self::POST));
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -50,7 +50,7 @@ final class Properties extends \FloorfySDK\Client
     public function getById(int $id): \FloorfySDK\Responses\Properties\ById\Get
     {
         /** @var \FloorfySDK\Responses\Properties\ById\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: ['id' => $id]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: ['id' => $id]);
         return $result;
     }
 }

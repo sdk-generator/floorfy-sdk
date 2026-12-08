@@ -16,7 +16,7 @@ final class Add extends \FloorfySDK\Client
         ],
         'responseType' => '\\FloorfySDK\\Responses\\Agent\\Add\\Post',
         'requestBody' => [
-            'type' => '\\FloorfySDK\\Requests\\Agent\\Add\\Post',
+            'type' => '\\FloorfySDK\\DTOs\\Agent\\Add\\Post',
             'nullable' => false,
             'required' => true,
             'rules' => [],
@@ -26,10 +26,10 @@ final class Add extends \FloorfySDK\Client
     /**
      * Create user
      */
-    public function post(\FloorfySDK\Requests\Agent\Add\Post $payload): \FloorfySDK\Responses\Agent\Add\Post
+    public function post(\FloorfySDK\DTOs\Agent\Add\Post $body): \FloorfySDK\Responses\Agent\Add\Post
     {
         /** @var \FloorfySDK\Responses\Agent\Add\Post $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 }

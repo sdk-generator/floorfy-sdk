@@ -16,7 +16,7 @@ final class Ready extends \FloorfySDK\Client
         ],
         'responseType' => '\\FloorfySDK\\Responses\\Published\\Ready\\Post',
         'requestBody' => [
-            'type' => '\\FloorfySDK\\Requests\\Published\\Ready\\Post',
+            'type' => '\\FloorfySDK\\DTOs\\Published\\Ready\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -26,10 +26,10 @@ final class Ready extends \FloorfySDK\Client
     /**
      * Get tours
      */
-    public function post(?\FloorfySDK\Requests\Published\Ready\Post $payload = null): \FloorfySDK\Responses\Published\Ready\Post
+    public function post(\FloorfySDK\DTOs\Published\Ready\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \FloorfySDK\Responses\Published\Ready\Post
     {
         /** @var \FloorfySDK\Responses\Published\Ready\Post $result */
-        $result = func_num_args() > 0 ? $this->executeBody(self::operation(self::POST), $payload) : $this->executeArguments(self::operation(self::POST));
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 }

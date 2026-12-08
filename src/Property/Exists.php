@@ -10,8 +10,8 @@ final class Exists extends \FloorfySDK\FloorfyAPISDK
     /**
      * Get tour status
      */
-    public static function post(\FloorfySDK\Requests\Property\Exists\Post $payload): \FloorfySDK\Responses\Property\Exists\Post
+    public static function post(\FloorfySDK\DTOs\Property\Exists\Post $body): \FloorfySDK\Responses\Property\Exists\Post
     {
-        return self::client()->resource(\FloorfySDK\Resources\Property\Exists::class)->post($payload);
+        return self::client()->resource(\FloorfySDK\Resources\Property\Exists::class)->post($body);
     }
 }

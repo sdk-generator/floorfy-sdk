@@ -10,12 +10,9 @@ final class Properties extends \FloorfySDK\FloorfyAPISDK
     /**
      * Get properties
      */
-    public static function post(?\FloorfySDK\Requests\Properties\Post $payload = null): \FloorfySDK\Responses\Properties\Post
+    public static function post(\FloorfySDK\DTOs\Properties\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \FloorfySDK\Responses\Properties\Post
     {
-        if (func_num_args() <= 0) {
-            return self::client()->resource(\FloorfySDK\Resources\Properties::class)->post();
-        }
-        return self::client()->resource(\FloorfySDK\Resources\Properties::class)->post($payload);
+        return self::client()->resource(\FloorfySDK\Resources\Properties::class)->post($body);
     }
 
     /** GET /properties/{id} [operationId: getProperty] */

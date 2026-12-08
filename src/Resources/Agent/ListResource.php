@@ -16,7 +16,7 @@ final class ListResource extends \FloorfySDK\Client
         ],
         'responseType' => '\\FloorfySDK\\Responses\\Agent\\ListResource\\Post',
         'requestBody' => [
-            'type' => '\\FloorfySDK\\Requests\\Agent\\ListResource\\Post',
+            'type' => '\\FloorfySDK\\DTOs\\Agent\\ListResource\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -26,10 +26,10 @@ final class ListResource extends \FloorfySDK\Client
     /**
      * List agency users
      */
-    public function post(?\FloorfySDK\Requests\Agent\ListResource\Post $payload = null): \FloorfySDK\Responses\Agent\ListResource\Post
+    public function post(\FloorfySDK\DTOs\Agent\ListResource\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \FloorfySDK\Responses\Agent\ListResource\Post
     {
         /** @var \FloorfySDK\Responses\Agent\ListResource\Post $result */
-        $result = func_num_args() > 0 ? $this->executeBody(self::operation(self::POST), $payload) : $this->executeArguments(self::operation(self::POST));
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 }

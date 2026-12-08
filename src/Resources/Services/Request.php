@@ -16,7 +16,7 @@ final class Request extends \FloorfySDK\Client
         ],
         'responseType' => '\\FloorfySDK\\Responses\\Services\\Request\\Post',
         'requestBody' => [
-            'type' => '\\FloorfySDK\\Requests\\Services\\Request\\Post',
+            'type' => '\\FloorfySDK\\DTOs\\Services\\Request\\Post',
             'nullable' => false,
             'required' => true,
             'rules' => [],
@@ -26,10 +26,10 @@ final class Request extends \FloorfySDK\Client
     /**
      * Process tour (order services)
      */
-    public function post(\FloorfySDK\Requests\Services\Request\Post $payload): \FloorfySDK\Responses\Services\Request\Post
+    public function post(\FloorfySDK\DTOs\Services\Request\Post $body): \FloorfySDK\Responses\Services\Request\Post
     {
         /** @var \FloorfySDK\Responses\Services\Request\Post $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 }

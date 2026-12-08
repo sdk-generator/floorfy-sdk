@@ -10,8 +10,8 @@ final class Inprogress extends \FloorfySDK\FloorfyAPISDK
     /**
      * Check openhouse status
      */
-    public static function post(\FloorfySDK\Requests\Oh\Inprogress\Post $payload): \FloorfySDK\Responses\Oh\Inprogress\Post
+    public static function post(\FloorfySDK\DTOs\Oh\Inprogress\Post $body): \FloorfySDK\Responses\Oh\Inprogress\Post
     {
-        return self::client()->resource(\FloorfySDK\Resources\Oh\Inprogress::class)->post($payload);
+        return self::client()->resource(\FloorfySDK\Resources\Oh\Inprogress::class)->post($body);
     }
 }

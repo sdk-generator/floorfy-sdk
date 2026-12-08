@@ -10,8 +10,8 @@ final class Update extends \FloorfySDK\FloorfyAPISDK
     /**
      * Update folder
      */
-    public static function post(\FloorfySDK\Requests\Folder\Update\Post $payload): \FloorfySDK\Responses\Folder\Update\Post
+    public static function post(\FloorfySDK\DTOs\Folder\Update\Post $body): \FloorfySDK\Responses\Folder\Update\Post
     {
-        return self::client()->resource(\FloorfySDK\Resources\Folder\Update::class)->post($payload);
+        return self::client()->resource(\FloorfySDK\Resources\Folder\Update::class)->post($body);
     }
 }

@@ -10,11 +10,8 @@ final class ListResource extends \FloorfySDK\FloorfyAPISDK
     /**
      * List folders
      */
-    public static function post(?\FloorfySDK\Requests\Folder\ListResource\Post $payload = null): \FloorfySDK\Responses\Folder\ListResource\Post
+    public static function post(\FloorfySDK\DTOs\Folder\ListResource\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \FloorfySDK\Responses\Folder\ListResource\Post
     {
-        if (func_num_args() <= 0) {
-            return self::client()->resource(\FloorfySDK\Resources\Folder\ListResource::class)->post();
-        }
-        return self::client()->resource(\FloorfySDK\Resources\Folder\ListResource::class)->post($payload);
+        return self::client()->resource(\FloorfySDK\Resources\Folder\ListResource::class)->post($body);
     }
 }

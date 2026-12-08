@@ -16,7 +16,7 @@ final class Visits extends \FloorfySDK\Client
         ],
         'responseType' => '\\FloorfySDK\\Responses\\Analytics\\Visits\\Post',
         'requestBody' => [
-            'type' => '\\FloorfySDK\\Requests\\Analytics\\Visits\\Post',
+            'type' => '\\FloorfySDK\\DTOs\\Analytics\\Visits\\Post',
             'nullable' => false,
             'required' => true,
             'rules' => [],
@@ -26,10 +26,10 @@ final class Visits extends \FloorfySDK\Client
     /**
      * Analytics: get visits list
      */
-    public function post(\FloorfySDK\Requests\Analytics\Visits\Post $payload): \FloorfySDK\Responses\Analytics\Visits\Post
+    public function post(\FloorfySDK\DTOs\Analytics\Visits\Post $body): \FloorfySDK\Responses\Analytics\Visits\Post
     {
         /** @var \FloorfySDK\Responses\Analytics\Visits\Post $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 }

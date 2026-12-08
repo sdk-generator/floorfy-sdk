@@ -16,7 +16,7 @@ final class Contacts extends \FloorfySDK\Client
         ],
         'responseType' => '\\FloorfySDK\\Responses\\Oh\\Contacts\\Post',
         'requestBody' => [
-            'type' => '\\FloorfySDK\\Requests\\Oh\\Contacts\\Post',
+            'type' => '\\FloorfySDK\\DTOs\\Oh\\Contacts\\Post',
             'nullable' => false,
             'required' => true,
             'rules' => [],
@@ -26,10 +26,10 @@ final class Contacts extends \FloorfySDK\Client
     /**
      * Check openhouse contacts
      */
-    public function post(\FloorfySDK\Requests\Oh\Contacts\Post $payload): \FloorfySDK\Responses\Oh\Contacts\Post
+    public function post(\FloorfySDK\DTOs\Oh\Contacts\Post $body): \FloorfySDK\Responses\Oh\Contacts\Post
     {
         /** @var \FloorfySDK\Responses\Oh\Contacts\Post $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 }
