@@ -13,7 +13,7 @@ final class UploadDataDTO extends \SDKGenerator\Runtime\DTO
     ];
 
     public bool $active;
-    public \FloorfySDK\Enums\Watermark\Upload\Post\Data\DataTypeEnum $type;
+    public \FloorfySDK\Enums\Type\UploadDataEnum $type;
     /**
      * Image, base64
      */
@@ -23,7 +23,7 @@ final class UploadDataDTO extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'active' => is_bool($value) ? $this->active = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \FloorfySDK\Enums\Watermark\Upload\Post\Data\DataTypeEnum::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \FloorfySDK\Enums\Type\UploadDataEnum::from($value) : parent::assignMember($name, $value),
             'watermark' => is_string($value) ? $this->watermark = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

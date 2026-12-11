@@ -7,7 +7,7 @@ namespace FloorfySDK\Responses\Floorplan\Get\Room\Area;
 final class Post extends \SDKGenerator\Runtime\DTO
 {
     public string $date_generated;
-    public \FloorfySDK\Collections\Floorplan\Get\Room\Area\Post\RoomAreasArray\RoomAreasCollection $room_areas;
+    public \FloorfySDK\Collections\Responses\Floorplan\Get\Room\Area\Post\RoomAreasResponseArrayArray $room_areas;
     public int $status;
 
     protected function assignMember(string $name, mixed $value): void

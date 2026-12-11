@@ -6,7 +6,7 @@ namespace FloorfySDK\Responses\Folder\ListResource;
 
 final class Post extends \SDKGenerator\Runtime\DTO
 {
-    public \FloorfySDK\Collections\Folder\ListResource\Post\ListResourceFoldersCollection $folders;
+    public \FloorfySDK\Collections\Responses\Folder\ListResource\Post\ListResourceFoldersResponseArray $folders;
     public bool $status;
 
     protected function assignMember(string $name, mixed $value): void

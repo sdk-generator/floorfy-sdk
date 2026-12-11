@@ -9,7 +9,7 @@ final class Post extends \SDKGenerator\Runtime\DTO
     public string $message;
     public int $status;
     public int $total;
-    public \FloorfySDK\Collections\Agent\ListResource\Post\ListResourceUsersCollection $users;
+    public \FloorfySDK\Collections\Responses\Agent\ListResource\Post\ListResourceUsersResponseArray $users;
 
     protected function assignMember(string $name, mixed $value): void
     {

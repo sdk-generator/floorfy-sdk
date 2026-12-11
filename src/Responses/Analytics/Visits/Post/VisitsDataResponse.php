@@ -7,7 +7,7 @@ namespace FloorfySDK\Responses\Analytics\Visits\Post;
 final class VisitsDataResponse extends \SDKGenerator\Runtime\DTO
 {
     public bool $has_more;
-    public \FloorfySDK\Collections\Analytics\Visits\Post\Data\DataItemsCollection $items;
+    public \FloorfySDK\Collections\Responses\Analytics\Visits\Post\Data\DataItemsResponseArray $items;
 
     protected function assignMember(string $name, mixed $value): void
     {
