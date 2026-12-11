@@ -11,13 +11,13 @@ final class UploadDataDTO extends \SDKGenerator\Runtime\DTO
         'id_origin',
     ];
 
-    public \FloorfySDK\Collections\StringCollection $files;
+    public \TypedArray\StringArray $files;
     public string $id_origin;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'files' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->files = new \FloorfySDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'files' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->files = $list : parent::assignMember($name, $value),
             'id_origin' => is_string($value) ? $this->id_origin = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

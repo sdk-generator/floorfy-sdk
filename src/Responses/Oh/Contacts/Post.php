@@ -12,7 +12,7 @@ final class Post extends \SDKGenerator\Runtime\DTO
     public int $status;
     public string $title;
     public string $total_time_publish;
-    public \FloorfySDK\Collections\Oh\Contacts\Post\ContactsUsersCollection $users;
+    public \FloorfySDK\Collections\Responses\Oh\Contacts\Post\ContactsUsersResponseArray $users;
 
     protected function assignMember(string $name, mixed $value): void
     {

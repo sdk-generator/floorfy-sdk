@@ -11,7 +11,7 @@ final class Post extends \SDKGenerator\Runtime\DTO
     public ?int $id_folder;
     public string $message;
     public int $page;
-    public \FloorfySDK\Collections\Properties\Post\PropertiesPropertiesCollection $properties;
+    public \FloorfySDK\Collections\Responses\Properties\Post\PropertiesPropertiesResponseArray $properties;
     public int $status;
     public int $total;
 

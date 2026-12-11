@@ -9,7 +9,7 @@ final class Post extends \SDKGenerator\Runtime\DTO
     public int $current_page_total;
     public string $message;
     public int $page;
-    public \FloorfySDK\Collections\Published\Ready\Post\ReadyPropertiesCollection $properties;
+    public \FloorfySDK\Collections\Responses\Published\Ready\Post\ReadyPropertiesResponseArray $properties;
     public int $status;
     public int $total;
 

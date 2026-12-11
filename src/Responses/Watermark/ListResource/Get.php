@@ -6,7 +6,7 @@ namespace FloorfySDK\Responses\Watermark\ListResource;
 
 final class Get extends \SDKGenerator\Runtime\DTO
 {
-    public \FloorfySDK\Collections\Watermark\ListResource\Get\ListResourceDataCollection $data;
+    public \FloorfySDK\Collections\Responses\Watermark\ListResource\Get\ListResourceDataResponseArray $data;
     public bool $status;
 
     protected function assignMember(string $name, mixed $value): void

@@ -6,9 +6,9 @@ namespace FloorfySDK\Responses\Oh\Contacts\Post;
 
 final class ContactsUsersResponse extends \SDKGenerator\Runtime\DTO
 {
-    public \FloorfySDK\Collections\Oh\Contacts\Post\UsersItem\UsersItemActionsCollection $actions;
+    public \FloorfySDK\Collections\Responses\Oh\Contacts\Post\UsersItem\UsersItemActionsResponseArray $actions;
     public string $name;
-    public \FloorfySDK\Collections\Oh\Contacts\Post\UsersItem\UsersItemSessionsCollection $sessions;
+    public \FloorfySDK\Collections\Responses\Oh\Contacts\Post\UsersItem\UsersItemSessionsResponseArray $sessions;
 
     protected function assignMember(string $name, mixed $value): void
     {

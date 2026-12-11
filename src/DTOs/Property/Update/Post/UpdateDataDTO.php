@@ -33,7 +33,7 @@ final class UpdateDataDTO extends \SDKGenerator\Runtime\DTO
             $this->description = $value;
         }
     }
-    public \FloorfySDK\Collections\IntegerCollection $facilities;
+    public \TypedArray\IntegerArray $facilities;
     public int $id_folder;
     public string $id_origin;
     /**
@@ -55,7 +55,7 @@ final class UpdateDataDTO extends \SDKGenerator\Runtime\DTO
      */
     public int $property_type;
     public int $rooms;
-    public \FloorfySDK\Enums\Property\Update\Post\Data\TimeTypeEnum $time_type;
+    public \FloorfySDK\Enums\TimeTypeEnum $time_type;
     public string $title;
     public float $total_area;
     public int $year_building;
@@ -69,7 +69,7 @@ final class UpdateDataDTO extends \SDKGenerator\Runtime\DTO
             'contract_type' => is_int($value) ? $this->contract_type = $value : parent::assignMember($name, $value),
             'deleted' => is_bool($value) ? $this->deleted = $value : parent::assignMember($name, $value),
             'description' => is_string($value) ? $this->description = $value : parent::assignMember($name, $value),
-            'facilities' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_int($item)) ? $this->facilities = new \FloorfySDK\Collections\IntegerCollection($value) : parent::assignMember($name, $value),
+            'facilities' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\IntegerArray::class, 'int')) !== null ? $this->facilities = $list : parent::assignMember($name, $value),
             'id_folder' => is_int($value) ? $this->id_folder = $value : parent::assignMember($name, $value),
             'id_origin' => is_string($value) ? $this->id_origin = $value : parent::assignMember($name, $value),
             'id_watermark' => $value === null || is_int($value) ? $this->id_watermark = $value : parent::assignMember($name, $value),
@@ -78,7 +78,7 @@ final class UpdateDataDTO extends \SDKGenerator\Runtime\DTO
             'property_status' => is_int($value) ? $this->property_status = $value : parent::assignMember($name, $value),
             'property_type' => is_int($value) ? $this->property_type = $value : parent::assignMember($name, $value),
             'rooms' => is_int($value) ? $this->rooms = $value : parent::assignMember($name, $value),
-            'time_type' => is_string($value) ? $this->time_type = \FloorfySDK\Enums\Property\Update\Post\Data\TimeTypeEnum::from($value) : parent::assignMember($name, $value),
+            'time_type' => is_string($value) ? $this->time_type = \FloorfySDK\Enums\TimeTypeEnum::from($value) : parent::assignMember($name, $value),
             'title' => is_string($value) ? $this->title = $value : parent::assignMember($name, $value),
             'total_area' => is_float($value) ? $this->total_area = $value : parent::assignMember($name, $value),
             'year_building' => is_int($value) ? $this->year_building = $value : parent::assignMember($name, $value),
