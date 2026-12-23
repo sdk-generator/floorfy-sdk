@@ -13,6 +13,8 @@ Push your listings to Floorfy, upload panoramas, order tours and floor plans, re
 
 ## Runtime 4 preview
 
+See the [enum imports](docs/OPERATIONS.md#enum-imports) when upgrading from a previous preview.
+
 Import [`Post`](docs/OPERATIONS.md#dto-imports) from `FloorfySDK\DTOs\Agent\Add`. The following sections describe the published Runtime 3 package.
 
 ## Why this SDK

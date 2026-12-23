@@ -5,7 +5,7 @@ namespace FloorfySDK\DTOs\Property\Add\Post;
 
 use \FloorfySDK\Collections\Integers;
 use \FloorfySDK\DTOs\Property\Add\Post\Data\Location;
-use \FloorfySDK\Enums\TimeType;
+use \FloorfySDK\Enums\Property\Add\Post\DataTimeType;
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 
@@ -44,7 +44,7 @@ final class Data extends DTO
 
     public int $rooms;
 
-    public TimeType $time_type;
+    public DataTimeType $time_type;
 
     public string $title;
 

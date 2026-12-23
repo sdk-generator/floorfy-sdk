@@ -1,5 +1,13 @@
 # Floorfy SDK for PHP: operations
 
+## Enum imports
+
+For the Runtime 4 preview, import the enum declared on the field. Inline enum names include their parent. For example, [`DataTimeType`](../src/Enums/Property/Add/Post/DataTimeType.php) is imported as follows.
+
+```php
+use \FloorfySDK\Enums\Property\Add\Post\DataTimeType;
+```
+
 ## DTO imports
 
 In the Runtime 4 preview, named DTOs follow the schema hierarchy. Inline DTOs follow the route and HTTP verb. See [`Post`](../src/DTOs/Agent/Add/Post.php) in this SDK.

@@ -1,9 +1,9 @@
 <?php
 declare(strict_types=1);
 
-namespace FloorfySDK\Enums;
+namespace FloorfySDK\Enums\Property\Update\Post;
 
-enum TimeType: string
+enum DataTimeType: string
 {
     case After = 'after';
     case Before = 'before';
