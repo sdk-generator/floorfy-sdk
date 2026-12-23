@@ -5,16 +5,17 @@ namespace FloorfySDK\Api;
 
 use \UnexpectedValueException;
 use \FloorfySDK\FloorfySDK;
-use \FloorfySDK\DTO\{PropertyExistsBody, PropertyExistsResponse200};
+use \FloorfySDK\DTOs\Property\Exists\Post;
+use \FloorfySDK\DTOs\Property\Exists\Post\Response200;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 
 final class PropertyExistsApi extends FloorfySDK
 {
     public static function post(
-        PropertyExistsBody $body,
+        Post $body,
         ?Connector $connector = null,
-    ): PropertyExistsResponse200 {
+    ): Response200 {
         return self::call(
             method: Methods::POST,
             uri: '/property/exists',
@@ -25,7 +26,7 @@ final class PropertyExistsApi extends FloorfySDK
                     'AgencyToken' => [],
                 ],
             ],
-            responses: [200 => PropertyExistsResponse200::class],
+            responses: [200 => Response200::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
     }

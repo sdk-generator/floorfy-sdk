@@ -5,16 +5,17 @@ namespace FloorfySDK\Api;
 
 use \UnexpectedValueException;
 use \FloorfySDK\FloorfySDK;
-use \FloorfySDK\DTO\{ListPublishedToursBody, ListPublishedToursResponse200};
+use \FloorfySDK\DTOs\Published\Ready\Post;
+use \FloorfySDK\DTOs\Published\Ready\Post\Response200;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 
 final class PublishedReadyApi extends FloorfySDK
 {
     public static function post(
-        ListPublishedToursBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
-    ): ListPublishedToursResponse200 {
+    ): Response200 {
         return self::call(
             method: Methods::POST,
             uri: '/published/ready',
@@ -25,7 +26,7 @@ final class PublishedReadyApi extends FloorfySDK
                     'AgencyToken' => [],
                 ],
             ],
-            responses: [200 => ListPublishedToursResponse200::class],
+            responses: [200 => Response200::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
     }

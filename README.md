@@ -11,6 +11,10 @@ Push your listings to Floorfy, upload panoramas, order tours and floor plans, re
 
 > Unofficial. Not affiliated with, endorsed by or supported by Floorfy. See [NOTICE.md](NOTICE.md).
 
+## Runtime 4 preview
+
+Import [`Post`](docs/OPERATIONS.md#dto-imports) from `FloorfySDK\DTOs\Agent\Add`. The following sections describe the published Runtime 3 package.
+
 ## Why this SDK
 
 - 26 operations: properties, panoramas, services, agents, folders, open house, analytics, watermarks, subscription.

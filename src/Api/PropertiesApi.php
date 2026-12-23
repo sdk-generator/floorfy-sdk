@@ -5,7 +5,9 @@ namespace FloorfySDK\Api;
 
 use \UnexpectedValueException;
 use \FloorfySDK\FloorfySDK;
-use \FloorfySDK\DTO\{GetPropertyResponse200, ListPropertiesBody, ListPropertiesResponse200};
+use \FloorfySDK\DTOs\Properties\Post;
+use \FloorfySDK\DTOs\Properties\ById\Get\Response200 as Response2002;
+use \FloorfySDK\DTOs\Properties\Post\Response200;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
@@ -13,9 +15,9 @@ use \SDKRuntime\Request\UriParams;
 final class PropertiesApi extends FloorfySDK
 {
     public static function post(
-        ListPropertiesBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
-    ): ListPropertiesResponse200 {
+    ): Response200 {
         return self::call(
             method: Methods::POST,
             uri: '/properties',
@@ -26,7 +28,7 @@ final class PropertiesApi extends FloorfySDK
                     'AgencyToken' => [],
                 ],
             ],
-            responses: [200 => ListPropertiesResponse200::class],
+            responses: [200 => Response200::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
     }
@@ -34,7 +36,7 @@ final class PropertiesApi extends FloorfySDK
     public static function getById(
         int $id,
         ?Connector $connector = null,
-    ): GetPropertyResponse200 {
+    ): Response2002 {
         return self::call(
             method: Methods::GET,
             uri: '/properties/{id}',
@@ -44,7 +46,7 @@ final class PropertiesApi extends FloorfySDK
                     'AgencyToken' => [],
                 ],
             ],
-            responses: [200 => GetPropertyResponse200::class],
+            responses: [200 => Response2002::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
     }

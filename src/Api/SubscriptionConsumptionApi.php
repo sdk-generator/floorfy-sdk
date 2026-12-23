@@ -5,7 +5,7 @@ namespace FloorfySDK\Api;
 
 use \UnexpectedValueException;
 use \FloorfySDK\FloorfySDK;
-use \FloorfySDK\DTO\GetSubscriptionConsumptionResponse200;
+use \FloorfySDK\DTOs\Subscription\Consumption\Get\Response200;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 
@@ -13,7 +13,7 @@ final class SubscriptionConsumptionApi extends FloorfySDK
 {
     public static function get(
         ?Connector $connector = null,
-    ): GetSubscriptionConsumptionResponse200 {
+    ): Response200 {
         return self::call(
             method: Methods::GET,
             uri: '/subscription/consumption',
@@ -22,7 +22,7 @@ final class SubscriptionConsumptionApi extends FloorfySDK
                     'AgencyToken' => [],
                 ],
             ],
-            responses: [200 => GetSubscriptionConsumptionResponse200::class],
+            responses: [200 => Response200::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
     }

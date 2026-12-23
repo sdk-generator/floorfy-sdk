@@ -5,16 +5,17 @@ namespace FloorfySDK\Api;
 
 use \UnexpectedValueException;
 use \FloorfySDK\FloorfySDK;
-use \FloorfySDK\DTO\{ListFoldersBody, ListFoldersResponse200};
+use \FloorfySDK\DTOs\Folder\ListModel\Post;
+use \FloorfySDK\DTOs\Folder\ListModel\Post\Response200;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 
 final class FolderListApi extends FloorfySDK
 {
     public static function post(
-        ListFoldersBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
-    ): ListFoldersResponse200 {
+    ): Response200 {
         return self::call(
             method: Methods::POST,
             uri: '/folder/list',
@@ -25,7 +26,7 @@ final class FolderListApi extends FloorfySDK
                     'AgencyToken' => [],
                 ],
             ],
-            responses: [200 => ListFoldersResponse200::class],
+            responses: [200 => Response200::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
     }

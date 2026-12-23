@@ -5,16 +5,17 @@ namespace FloorfySDK\Api;
 
 use \UnexpectedValueException;
 use \FloorfySDK\FloorfySDK;
-use \FloorfySDK\DTO\{OpenhouseContactsBody, OpenhouseContactsResponse200};
+use \FloorfySDK\DTOs\Oh\Contacts\Post;
+use \FloorfySDK\DTOs\Oh\Contacts\Post\Response200;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 
 final class OhContactsApi extends FloorfySDK
 {
     public static function post(
-        OpenhouseContactsBody $body,
+        Post $body,
         ?Connector $connector = null,
-    ): OpenhouseContactsResponse200 {
+    ): Response200 {
         return self::call(
             method: Methods::POST,
             uri: '/oh/contacts',
@@ -25,7 +26,7 @@ final class OhContactsApi extends FloorfySDK
                     'AgencyToken' => [],
                 ],
             ],
-            responses: [200 => OpenhouseContactsResponse200::class],
+            responses: [200 => Response200::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
     }

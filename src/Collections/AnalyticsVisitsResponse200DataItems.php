@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace FloorfySDK\Collections;
 
-use \FloorfySDK\DTO\AnalyticsVisitsResponse200DataItemsItem;
+use \FloorfySDK\DTOs\Analytics\Visits\Post\Response200\Data\Items\Item;
 use \TypedArray\TypedCollection;
 
 final class AnalyticsVisitsResponse200DataItems extends TypedCollection
 {
-    protected AnalyticsVisitsResponse200DataItemsItem $type;
+    protected Item $type;
 }

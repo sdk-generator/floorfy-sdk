@@ -5,16 +5,17 @@ namespace FloorfySDK\Api;
 
 use \UnexpectedValueException;
 use \FloorfySDK\FloorfySDK;
-use \FloorfySDK\DTO\{OpenhouseInProgressBody, OpenhouseInProgressResponse200};
+use \FloorfySDK\DTOs\Oh\Inprogress\Post;
+use \FloorfySDK\DTOs\Oh\Inprogress\Post\Response200;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 
 final class OhInprogressApi extends FloorfySDK
 {
     public static function post(
-        OpenhouseInProgressBody $body,
+        Post $body,
         ?Connector $connector = null,
-    ): OpenhouseInProgressResponse200 {
+    ): Response200 {
         return self::call(
             method: Methods::POST,
             uri: '/oh/inprogress',
@@ -25,7 +26,7 @@ final class OhInprogressApi extends FloorfySDK
                     'PartnerToken' => [],
                 ],
             ],
-            responses: [200 => OpenhouseInProgressResponse200::class],
+            responses: [200 => Response200::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
     }

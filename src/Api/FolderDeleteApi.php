@@ -5,16 +5,17 @@ namespace FloorfySDK\Api;
 
 use \UnexpectedValueException;
 use \FloorfySDK\FloorfySDK;
-use \FloorfySDK\DTO\{DeleteFolderBody, DeleteFolderResponse200};
+use \FloorfySDK\DTOs\Folder\Delete\Post;
+use \FloorfySDK\DTOs\Folder\Delete\Post\Response200;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 
 final class FolderDeleteApi extends FloorfySDK
 {
     public static function post(
-        DeleteFolderBody $body,
+        Post $body,
         ?Connector $connector = null,
-    ): DeleteFolderResponse200 {
+    ): Response200 {
         return self::call(
             method: Methods::POST,
             uri: '/folder/delete',
@@ -25,7 +26,7 @@ final class FolderDeleteApi extends FloorfySDK
                     'AgencyToken' => [],
                 ],
             ],
-            responses: [200 => DeleteFolderResponse200::class],
+            responses: [200 => Response200::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
     }

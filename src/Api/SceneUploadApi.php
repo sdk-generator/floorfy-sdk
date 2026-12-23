@@ -5,16 +5,17 @@ namespace FloorfySDK\Api;
 
 use \UnexpectedValueException;
 use \FloorfySDK\FloorfySDK;
-use \FloorfySDK\DTO\{UploadPanoramaBody, UploadPanoramaResponse200};
+use \FloorfySDK\DTOs\Scene\Upload\Post;
+use \FloorfySDK\DTOs\Scene\Upload\Post\Response200;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 
 final class SceneUploadApi extends FloorfySDK
 {
     public static function post(
-        UploadPanoramaBody $body,
+        Post $body,
         ?Connector $connector = null,
-    ): UploadPanoramaResponse200 {
+    ): Response200 {
         return self::call(
             method: Methods::POST,
             uri: '/scene/upload',
@@ -25,7 +26,7 @@ final class SceneUploadApi extends FloorfySDK
                     'AgencyToken' => [],
                 ],
             ],
-            responses: [200 => UploadPanoramaResponse200::class],
+            responses: [200 => Response200::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
     }

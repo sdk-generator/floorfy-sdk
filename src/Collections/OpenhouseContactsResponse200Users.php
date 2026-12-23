@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace FloorfySDK\Collections;
 
-use \FloorfySDK\DTO\OpenhouseContactsResponse200UsersItem;
+use \FloorfySDK\DTOs\Oh\Contacts\Post\Response200\Users\Item;
 use \TypedArray\TypedCollection;
 
 final class OpenhouseContactsResponse200Users extends TypedCollection
 {
-    protected OpenhouseContactsResponse200UsersItem $type;
+    protected Item $type;
 }

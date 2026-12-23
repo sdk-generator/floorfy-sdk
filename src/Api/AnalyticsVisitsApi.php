@@ -5,16 +5,17 @@ namespace FloorfySDK\Api;
 
 use \UnexpectedValueException;
 use \FloorfySDK\FloorfySDK;
-use \FloorfySDK\DTO\{AnalyticsVisitsBody, AnalyticsVisitsResponse200};
+use \FloorfySDK\DTOs\Analytics\Visits\Post;
+use \FloorfySDK\DTOs\Analytics\Visits\Post\Response200;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 
 final class AnalyticsVisitsApi extends FloorfySDK
 {
     public static function post(
-        AnalyticsVisitsBody $body,
+        Post $body,
         ?Connector $connector = null,
-    ): AnalyticsVisitsResponse200 {
+    ): Response200 {
         return self::call(
             method: Methods::POST,
             uri: '/analytics/visits',
@@ -25,7 +26,7 @@ final class AnalyticsVisitsApi extends FloorfySDK
                     'AgencyToken' => [],
                 ],
             ],
-            responses: [200 => AnalyticsVisitsResponse200::class],
+            responses: [200 => Response200::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
     }

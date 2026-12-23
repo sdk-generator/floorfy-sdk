@@ -1,0 +1,54 @@
+<?php
+declare(strict_types=1);
+
+namespace FloorfySDK\DTOs\Property\Add\Post;
+
+use \FloorfySDK\Collections\Integers;
+use \FloorfySDK\DTOs\Property\Add\Post\Data\Location;
+use \FloorfySDK\Enums\TimeType;
+use \SDKRuntime\Attributes\{Length, Required};
+use \SDKRuntime\Models\DTO;
+
+final class Data extends DTO
+{
+    public int $agent;
+
+    public float $amount;
+
+    public int $bathrooms;
+
+    public int $contract_type;
+
+    #[Length(max: 4096)]
+    public string $description;
+
+    public Integers $facilities;
+
+    public int $id_folder;
+
+    #[Required]
+    public string $id_origin;
+
+    public ?int $id_watermark;
+
+    public float $living_area;
+
+    #[Required]
+    public Location $location;
+
+    public string $photographer;
+
+    public int $property_status;
+
+    public int $property_type;
+
+    public int $rooms;
+
+    public TimeType $time_type;
+
+    public string $title;
+
+    public float $total_area;
+
+    public int $year_building;
+}

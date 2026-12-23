@@ -5,16 +5,17 @@ namespace FloorfySDK\Api;
 
 use \UnexpectedValueException;
 use \FloorfySDK\FloorfySDK;
-use \FloorfySDK\DTO\{UploadWatermarkBody, UploadWatermarkResponse200};
+use \FloorfySDK\DTOs\Watermark\Upload\Post;
+use \FloorfySDK\DTOs\Watermark\Upload\Post\Response200;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 
 final class WatermarkUploadApi extends FloorfySDK
 {
     public static function post(
-        UploadWatermarkBody $body,
+        Post $body,
         ?Connector $connector = null,
-    ): UploadWatermarkResponse200 {
+    ): Response200 {
         return self::call(
             method: Methods::POST,
             uri: '/watermark/upload',
@@ -25,7 +26,7 @@ final class WatermarkUploadApi extends FloorfySDK
                     'AgencyToken' => [],
                 ],
             ],
-            responses: [200 => UploadWatermarkResponse200::class],
+            responses: [200 => Response200::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
     }
