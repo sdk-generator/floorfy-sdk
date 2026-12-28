@@ -1,14 +1,14 @@
 <?php
-
 declare(strict_types=1);
 
 namespace FloorfySDK\DTOs\Watermark\Upload;
 
-final class Post extends \SDKGenerator\Runtime\DTO
-{
-    public const array REQUIRED_FIELDS = [
-        'data',
-    ];
+use \FloorfySDK\DTOs\Watermark\Upload\Post\Data;
+use \SDKRuntime\Attributes\Required;
+use \SDKRuntime\Models\DTO;
 
-    public \FloorfySDK\DTOs\Watermark\Upload\Post\UploadDataDTO $data;
+final class Post extends DTO
+{
+    #[Required]
+    public Data $data;
 }

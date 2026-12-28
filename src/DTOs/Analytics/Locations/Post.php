@@ -1,14 +1,14 @@
 <?php
-
 declare(strict_types=1);
 
 namespace FloorfySDK\DTOs\Analytics\Locations;
 
-final class Post extends \SDKGenerator\Runtime\DTO
-{
-    public const array REQUIRED_FIELDS = [
-        'data',
-    ];
+use \FloorfySDK\DTOs\Analytics\Locations\Post\Data;
+use \SDKRuntime\Attributes\Required;
+use \SDKRuntime\Models\DTO;
 
-    public \FloorfySDK\DTOs\Analytics\Locations\Post\LocationsDataDTO $data;
+final class Post extends DTO
+{
+    #[Required]
+    public Data $data;
 }

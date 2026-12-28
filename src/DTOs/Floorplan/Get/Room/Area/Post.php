@@ -1,14 +1,14 @@
 <?php
-
 declare(strict_types=1);
 
 namespace FloorfySDK\DTOs\Floorplan\Get\Room\Area;
 
-final class Post extends \SDKGenerator\Runtime\DTO
-{
-    public const array REQUIRED_FIELDS = [
-        'data',
-    ];
+use \FloorfySDK\DTOs\Floorplan\Get\Room\Area\Post\Data;
+use \SDKRuntime\Attributes\Required;
+use \SDKRuntime\Models\DTO;
 
-    public \FloorfySDK\DTOs\Floorplan\Get\Room\Area\Post\AreaDataDTO $data;
+final class Post extends DTO
+{
+    #[Required]
+    public Data $data;
 }

@@ -1,10 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace FloorfySDK\DTOs\Properties;
 
-final class Post extends \SDKGenerator\Runtime\DTO
+use \FloorfySDK\DTOs\Properties\Post\Data;
+use \SDKRuntime\Models\DTO;
+
+final class Post extends DTO
 {
-    public \FloorfySDK\DTOs\Properties\Post\PropertiesDataDTO $data;
+    public Data $data;
 }
