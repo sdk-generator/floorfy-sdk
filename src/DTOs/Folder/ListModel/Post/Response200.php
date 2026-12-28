@@ -3,12 +3,12 @@ declare(strict_types=1);
 
 namespace FloorfySDK\DTOs\Folder\ListModel\Post;
 
-use \FloorfySDK\Collections\ListFoldersResponse200Folders;
+use \FloorfySDK\Collections\Folder\ListModel\Post\Response200\Folders;
 use \SDKRuntime\Models\DTO;
 
 final class Response200 extends DTO
 {
-    public ListFoldersResponse200Folders $folders;
+    public Folders $folders;
 
     public bool $status;
 }

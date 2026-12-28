@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace FloorfySDK\DTOs\Properties\Post;
 
-use \FloorfySDK\Collections\ListPropertiesResponse200Properties;
+use \FloorfySDK\Collections\Properties\Post\Response200\Properties;
 use \SDKRuntime\Models\DTO;
 
 final class Response200 extends DTO
@@ -18,7 +18,7 @@ final class Response200 extends DTO
 
     public int $page;
 
-    public ListPropertiesResponse200Properties $properties;
+    public Properties $properties;
 
     public int $status;
 

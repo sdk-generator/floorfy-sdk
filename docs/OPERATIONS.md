@@ -2,7 +2,7 @@
 
 ## Enum imports
 
-For the Runtime 4 preview, import the enum declared on the field. Inline enum names include their parent. For example, [`DataTimeType`](../src/Enums/Property/Add/Post/DataTimeType.php) is imported as follows.
+For the Runtime 4 preview, import the enum declared on the field. Identical choices for the same field can share a type across parents. For example, [`DataTimeType`](../src/Enums/Property/Add/Post/DataTimeType.php) is imported as follows.
 
 ```php
 use \FloorfySDK\Enums\Property\Add\Post\DataTimeType;
