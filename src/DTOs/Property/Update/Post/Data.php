@@ -5,7 +5,7 @@ namespace FloorfySDK\DTOs\Property\Update\Post;
 
 use \FloorfySDK\Collections\Integers;
 use \FloorfySDK\DTOs\Property\Update\Post\Data\Location;
-use \FloorfySDK\Enums\Property\Add\Post\DataTimeType;
+use \FloorfySDK\Enums\Property\Update\Post\DataTimeType;
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 
